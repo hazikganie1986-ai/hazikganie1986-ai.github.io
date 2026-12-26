@@ -1,0 +1,107 @@
+<%- include('../partials/head', { bodyClass: 'page-categories' }) %>
+<%- include('../partials/header') %>
+<main id="main">
+  <section class="page-hero page-hero-compact">
+    <div class="page-hero-glow" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Genres &amp; platforms</span>
+      </nav>
+      <p class="eyebrow">Browse your way</p>
+      <h1>Genres, platforms and tags</h1>
+      <p class="page-hero-lead">Start with a mood, a machine or a mechanic. Every route ends at a download link with the version and size already on the page.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="all-genres-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Pick a mood</p>
+          <h2 id="all-genres-title">All genres</h2>
+        </div>
+        <span class="section-count"><%= stats.published %> games · <%= categoryTiles.length %> genres</span>
+      </div>
+      <% if (categoryTiles.length) { %>
+      <div class="genre-grid genre-grid-lg">
+        <% for (const category of categoryTiles) { %>
+          <a class="genre-card genre-card-lg" href="/games/?category=<%= encodeURIComponent(category.name) %>">
+            <span class="genre-icon"><%- icon(category.icon, 26) %></span>
+            <span class="genre-copy">
+              <strong><%= category.name %></strong>
+              <small><%= category.blurb %></small>
+              <em><%= category.count %> <%= category.count === 1 ? 'game' : 'games' %></em>
+            </span>
+            <span class="genre-arrow"><%- icon('arrow-up-right', 19) %></span>
+          </a>
+        <% } %>
+      </div>
+      <% } else { %>
+      <div class="empty-state">
+        <span class="empty-icon"><%- icon('grid', 32) %></span>
+        <h2>No genres to show yet</h2>
+        <p>Genres appear here as soon as the first game is published.</p>
+        <a class="btn btn-primary" href="/games/">Go to the catalogue</a>
+      </div>
+      <% } %>
+    </div>
+  </section>
+
+  <section class="section section-tight" aria-labelledby="all-platforms-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Pick a machine</p>
+          <h2 id="all-platforms-title">Platforms</h2>
+        </div>
+      </div>
+      <div class="platform-grid">
+        <% for (const platform of PLATFORMS) { const pm = platformMeta(platform.value); const found = platformCounts.find(function (item) { return item.platform === platform.value; }); %>
+          <a class="platform-card" href="/games/?platform=<%= platform.value %>">
+            <span class="platform-card-icon"><%- icon(pm.icon, 24) %></span>
+            <span class="platform-card-copy">
+              <strong><%= pm.label %></strong>
+              <small><%= platform.hint %></small>
+            </span>
+            <span class="platform-card-count"><%= found ? found.count : 0 %></span>
+          </a>
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+  <% if (tags.length) { %>
+  <section class="section section-tight" aria-labelledby="all-tags-title">
+    <div class="container">
+      <div class="tags-band tags-band-card">
+        <div>
+          <p class="eyebrow">Search by vibe</p>
+          <h2 id="all-tags-title">Every tag</h2>
+        </div>
+        <div class="chip-cloud">
+          <% for (const tag of tags) { %>
+            <a class="chip" href="/games/?tag=<%= encodeURIComponent(tag.name) %>">#<%= tag.name %> <span><%= tag.count %></span></a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <section class="section section-tight">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <p class="eyebrow">Not sure where to start?</p>
+          <h2>See what everyone else is downloading.</h2>
+          <p>Start with the most-downloaded games, or jump straight to the newest releases.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-lg" href="/games/?sort=popular"><%- icon('trending-up', 18) %> Most downloaded</a>
+          <a class="btn btn-ghost btn-lg" href="/games/?sort=latest">New releases</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

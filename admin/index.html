@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · GameRift</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#070a10">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; font-src 'self' data:; form-action 'self'">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/theme.css?v=1.0.0">
+  <link rel="stylesheet" href="/static/css/admin.css?v=1.0.0">
+  <link rel="stylesheet" href="/static/css/admin-live.css?v=1.0.0">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#admin-main">Skip to admin content</a>
+
+  <!-- Login view -->
+  <section class="login-shell" id="login-view" aria-labelledby="login-title">
+    <div class="login-glow" aria-hidden="true"></div>
+    <div class="login-inner">
+      <a class="brand login-brand" href="/" aria-label="GameRift home">
+        <span class="brand-mark"><span data-icon="zap" data-size="22"></span></span>
+        <span class="brand-name">GameRift</span>
+      </a>
+
+      <div class="login-card">
+        <div class="login-card-head">
+          <span class="login-lock"><span data-icon="lock" data-size="22"></span></span>
+          <p class="eyebrow">GitHub Pages admin</p>
+          <h1 id="login-title">Connect GitHub.</h1>
+          <p class="login-lead">This site is static and stores its catalogue in this GitHub repository. Sign in with a fine-grained token to add games, edit links and change site settings. Every save becomes a commit, and GitHub Pages redeploys automatically.</p>
+        </div>
+
+        <div class="alert alert-error" id="login-error" role="alert" hidden>
+          <span data-icon="alert" data-size="18"></span><span id="login-error-text"></span>
+        </div>
+
+        <form class="form-stack" id="login-form" novalidate>
+          <div class="field">
+            <label for="gh-token">GitHub fine-grained token</label>
+            <div class="input-with-icon input-with-action">
+              <span data-icon="lock" data-size="17"></span>
+              <input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false" required>
+              <button type="button" class="input-action" data-password-toggle aria-label="Show token" aria-pressed="false"><span data-icon="eye" data-size="17"></span></button>
+            </div>
+          </div>
+          <p class="field-hint">
+            Create a fine-grained token for the repository <code>hazikganie1986-ai.github.io</code> with
+            <strong>Contents: Read and write</strong> and <strong>Metadata: Read-only</strong>.
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a token</a>.
+            It is kept in this browser tab only and is never committed.
+          </p>
+          <button class="btn btn-primary btn-lg btn-block" type="submit" id="login-submit">
+            <span data-icon="lock" data-size="18"></span> Connect GitHub
+          </button>
+        </form>
+
+        <div class="login-card-foot">
+          <span>Token stays in this tab</span>
+          <span>No password stored</span>
+        </div>
+      </div>
+
+      <a class="login-back" href="/">Back to storefront</a>
+      <p class="login-build">Static GitHub Pages edition · saves commit to <code>main</code></p>
+    </div>
+  </section>
+
+  <!-- Admin app -->
+  <div class="admin-shell" id="app-view" hidden>
+    <aside class="admin-sidebar" id="admin-sidebar" data-sidebar aria-label="Admin navigation">
+      <div class="admin-sidebar-head">
+        <a class="brand" href="/" aria-label="GameRift home">
+          <span class="brand-mark"><span data-icon="zap" data-size="20"></span></span>
+          <span class="brand-name">GameRift</span>
+        </a>
+        <span class="admin-badge">Admin</span>
+      </div>
+
+      <nav class="admin-nav" aria-label="Admin sections">
+        <p class="admin-nav-label">Overview</p>
+        <a href="#/dashboard" data-view="dashboard"><span data-icon="layout" data-size="19"></span><span>Dashboard</span></a>
+        <p class="admin-nav-label">Catalogue</p>
+        <a href="#/games" data-view="games"><span data-icon="gamepad" data-size="19"></span><span>All games</span></a>
+        <a href="#/new" data-view="new"><span data-icon="plus" data-size="19"></span><span>Add a game</span></a>
+        <p class="admin-nav-label">Site</p>
+        <a href="#/settings" data-view="settings"><span data-icon="settings" data-size="19"></span><span>Site settings</span></a>
+        <a href="/" target="_blank" rel="noopener"><span data-icon="external" data-size="19"></span><span>View storefront</span></a>
+        <a href="https://github.com/hazikganie1986-ai/hazikganie1986-ai.github.io/actions" target="_blank" rel="noopener"><span data-icon="clock" data-size="19"></span><span>Deploy history</span></a>
+      </nav>
+
+      <div class="admin-sidebar-foot">
+        <div class="admin-user">
+          <span class="admin-avatar" id="admin-avatar">G</span>
+          <div><strong id="admin-user-name">GitHub</strong><span>Repository admin</span></div>
+        </div>
+        <button class="btn btn-ghost btn-sm btn-block" type="button" id="sign-out-btn"><span data-icon="logout" data-size="16"></span> Sign out</button>
+      </div>
+    </aside>
+    <div class="admin-overlay" data-sidebar-close aria-hidden="true"></div>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button class="icon-btn admin-menu-btn" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Open admin menu"><span data-icon="menu" data-size="22"></span></button>
+        <div class="admin-topbar-title"><p>Admin panel</p><h1 id="page-title">Dashboard</h1></div>
+        <div class="admin-topbar-actions">
+          <a href="/" class="btn btn-ghost btn-sm admin-topbar-hide-sm" target="_blank" rel="noopener"><span data-icon="external" data-size="16"></span> View site</a>
+          <a href="#/new" class="btn btn-primary btn-sm" data-view="new"><span data-icon="plus" data-size="16"></span> Add game</a>
+        </div>
+      </header>
+
+      <div class="admin-flash-wrap" id="flash-wrap" hidden>
+        <div class="alert alert-success" id="flash" role="status">
+          <span data-icon="circle-check" data-size="18"></span>
+          <span id="flash-text"></span>
+          <button type="button" class="alert-dismiss" id="flash-dismiss" aria-label="Dismiss message"><span data-icon="close" data-size="16"></span></button>
+        </div>
+      </div>
+
+      <main class="admin-content" id="admin-main">
+        <!-- Dashboard -->
+        <section class="admin-view" id="view-dashboard" aria-labelledby="dashboard-title">
+          <div class="admin-page-intro">
+            <div>
+              <p class="eyebrow">Overview</p>
+              <h2 id="dashboard-title">Your storefront, stored in GitHub.</h2>
+              <p>Every game, link and setting below lives in <code>data/*.json</code> in your repository. Saving commits to <code>main</code>; the Deploy workflow rebuilds the static site and GitHub Pages publishes it, usually in one to two minutes.</p>
+            </div>
+            <a class="btn btn-primary" href="#/new" data-view="new"><span data-icon="plus" data-size="17"></span> Add a game</a>
+          </div>
+          <div class="live-banner">
+            <span class="live-banner-icon"><span data-icon="clock" data-size="20"></span></span>
+            <div><strong>After you save</strong><span>Watch the <a href="https://github.com/hazikganie1986-ai/hazikganie1986-ai.github.io/actions" target="_blank" rel="noopener noreferrer">Actions tab</a>. When “Deploy to GitHub Pages” turns green, refresh the public site to see the change.</span></div>
+          </div>
+          <div class="admin-stat-grid" id="dashboard-stats"></div>
+          <div class="admin-dashboard-grid">
+            <section class="panel" aria-labelledby="recent-games-title">
+              <div class="panel-head panel-head-row"><div><h2 id="recent-games-title">Recently updated</h2><p>The five games that changed most recently.</p></div><a class="text-link" href="#/games" data-view="games">View all <span data-icon="arrow-right" data-size="15"></span></a></div>
+              <div id="dashboard-recent"></div>
+            </section>
+            <div class="admin-dashboard-side">
+              <section class="panel" aria-labelledby="top-games-title"><div class="panel-head"><h2 id="top-games-title">Top downloads</h2><p>Your most downloaded games so far.</p></div><div id="dashboard-top"></div></section>
+              <section class="panel" aria-labelledby="quick-actions-title"><div class="panel-head"><h2 id="quick-actions-title">Quick actions</h2></div>
+                <div class="quick-actions">
+                  <a href="#/new" data-view="new"><span><span data-icon="plus" data-size="18"></span></span><div><strong>Add a game</strong><small>Publish a new download page</small></div><span data-icon="arrow-right" data-size="16"></span></a>
+                  <a href="#/settings" data-view="settings"><span><span data-icon="settings" data-size="18"></span></span><div><strong>Site settings</strong><small>Name, hero copy and accent colour</small></div><span data-icon="arrow-right" data-size="16"></span></a>
+                  <a href="/sitemap.xml" target="_blank" rel="noopener"><span><span data-icon="globe" data-size="18"></span></span><div><strong>Check sitemap</strong><small>See what search engines receive</small></div><span data-icon="arrow-right" data-size="16"></span></a>
+                  <a href="/" target="_blank" rel="noopener"><span><span data-icon="external" data-size="18"></span></span><div><strong>Open storefront</strong><small>See the site as a visitor</small></div><span data-icon="arrow-right" data-size="16"></span></a>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- Games list -->
+        <section class="admin-view" id="view-games" aria-labelledby="games-title" hidden>
+          <div class="admin-page-intro">
+            <div><p class="eyebrow">Catalogue</p><h2 id="games-title">Every game in one place.</h2><p>Search, edit, publish or remove games. Published changes are visible after the next GitHub Pages deploy.</p></div>
+            <a class="btn btn-primary" href="#/new" data-view="new"><span data-icon="plus" data-size="17"></span> Add a game</a>
+          </div>
+          <div class="admin-tabs" id="game-tabs" role="navigation" aria-label="Filter games by status"></div>
+          <section class="panel" aria-label="Games list">
+            <div class="panel-head panel-head-row admin-list-head">
+              <div><h2 id="games-count">Games</h2><p id="games-subtitle">All published games and drafts.</p></div>
+              <div class="admin-search-form" role="search">
+                <label class="sr-only" for="admin-game-search">Search games</label>
+                <div class="input-with-icon"><span data-icon="search" data-size="16"></span><input id="admin-game-search" type="search" placeholder="Search title, tag, developer" maxlength="100" autocomplete="off"></div>
+              </div>
+            </div>
+            <div id="admin-games-list"></div>
+          </section>
+        </section>
+
+        <!-- Game editor -->
+        <section class="admin-view" id="view-editor" aria-labelledby="editor-title" hidden>
+          <div class="alert alert-error alert-top" id="editor-errors" role="alert" hidden>
+            <span data-icon="alert" data-size="19"></span>
+            <div><strong>Fix these before saving:</strong><ul class="error-list" id="editor-errors-list"></ul></div>
+          </div>
+
+          <form class="game-form" id="game-form" novalidate>
+            <input type="hidden" id="game-id" value="">
+            <div class="form-layout">
+              <div class="form-main">
+                <section class="panel" aria-labelledby="basics-title">
+                  <div class="panel-head"><h2 id="basics-title">Game basics</h2><p>The name, pitch and story visitors see on the storefront.</p></div>
+                  <div class="field-grid field-grid-2">
+                    <div class="field field-span-2"><label for="title">Title <span class="req">*</span></label><input id="title" type="text" maxlength="120" placeholder="e.g. Neon Drift" autocomplete="off"><p class="field-hint">Use the name players will search for.</p></div>
+                    <div class="field field-span-2"><label for="slug">URL slug <span class="hint">lowercase letters, numbers and hyphens</span></label><div class="input-prefix"><span>/games/</span><input id="slug" type="text" maxlength="90" placeholder="neon-drift" autocomplete="off" spellcheck="false"></div><p class="field-hint">Leave blank to generate it from the title. Changing it changes the game’s URL.</p></div>
+                    <div class="field"><label for="category">Genre <span class="req">*</span></label><select id="category"></select></div>
+                    <div class="field"><label for="version">Version <span class="req">*</span></label><input id="version" type="text" maxlength="30" placeholder="1.0.0" autocomplete="off"></div>
+                    <div class="field"><label for="developer">Developer <span class="hint">optional</span></label><input id="developer" type="text" maxlength="80" placeholder="Studio name" autocomplete="off"></div>
+                    <div class="field"><label for="publisher">Publisher <span class="hint">optional</span></label><input id="publisher" type="text" maxlength="80" placeholder="Publisher name" autocomplete="off"></div>
+                    <div class="field"><label for="release_date">Release date <span class="hint">optional</span></label><input id="release_date" type="date"></div>
+                    <div class="field"><label for="size">Total size <span class="hint">shown on cards</span></label><input id="size" type="text" maxlength="30" placeholder="8.6 GB" autocomplete="off"></div>
+                    <div class="field field-span-2"><label for="summary">Short summary <span class="req">*</span> <span class="hint">10–320 characters</span></label><textarea id="summary" rows="3" maxlength="320" placeholder="One or two sentences that sell the game."></textarea><p class="field-hint field-hint-row"><span>Used on cards, search results and social previews.</span><span><span id="summary-count">0</span>/320</span></p></div>
+                    <div class="field field-span-2"><label for="description">Full description <span class="req">*</span></label><textarea id="description" rows="9" maxlength="12000" placeholder="Tell players what the game is, how it plays and why it is worth downloading."></textarea><p class="field-hint">Plain text. Leave a blank line between paragraphs.</p></div>
+                    <div class="field field-span-2"><label for="tags">Tags <span class="hint">comma separated, up to 10</span></label><input id="tags" type="text" maxlength="300" placeholder="cyberpunk, racing, multiplayer" autocomplete="off"><p class="field-hint">Lowercase tags work best: <code>open-world</code>, <code>story-rich</code>, <code>local-co-op</code>.</p></div>
+                  </div>
+                </section>
+
+                <section class="panel" aria-labelledby="media-title">
+                  <div class="panel-head"><h2 id="media-title">Media</h2><p>Paste image URLs from any host, or use local paths such as <code>/static/images/demo/neon-drift-cover.jpg</code>.</p></div>
+                  <div class="field-grid field-grid-2">
+                    <div class="field field-span-2"><label for="cover_image">Cover image URL <span class="hint">16:9 recommended</span></label><input id="cover_image" type="text" maxlength="600" placeholder="https://cdn.example.com/neon-drift-cover.jpg" autocomplete="off" spellcheck="false" data-image-input="cover-preview"></div>
+                    <div class="field field-span-2"><label for="banner_image">Banner image URL <span class="hint">optional, wide hero image</span></label><input id="banner_image" type="text" maxlength="600" placeholder="https://cdn.example.com/neon-drift-banner.jpg" autocomplete="off" spellcheck="false" data-image-input="banner-preview"><p class="field-hint">If left blank, the cover image is used as the backdrop.</p></div>
+                    <div class="field field-span-2"><label for="screenshots">Screenshot URLs <span class="hint">one per line, up to 12</span></label><textarea id="screenshots" rows="4" maxlength="8000" placeholder="https://cdn.example.com/screenshot-1.jpg&#10;https://cdn.example.com/screenshot-2.jpg" spellcheck="false"></textarea><p class="field-hint">Each screenshot appears in the gallery on the game page.</p></div>
+                  </div>
+                  <div class="media-previews">
+                    <figure class="media-preview" id="cover-preview-figure" hidden><img id="cover-preview" alt="Cover preview" data-preview="cover-preview" referrerpolicy="no-referrer"><figcaption>Cover preview</figcaption></figure>
+                    <figure class="media-preview" id="banner-preview-figure" hidden><img id="banner-preview" alt="Banner preview" data-preview="banner-preview" referrerpolicy="no-referrer"><figcaption>Banner preview</figcaption></figure>
+                  </div>
+                </section>
+
+                <section class="panel" aria-labelledby="downloads-title">
+                  <div class="panel-head"><h2 id="downloads-title">Download links</h2><p>Paste direct links to files hosted anywhere — your own server, a CDN, cloud storage or a file host. The primary link becomes the big Download button.</p></div>
+                  <div class="link-rows" id="link-rows"></div>
+                  <button type="button" class="btn btn-ghost add-link-btn" id="add-link-btn"><span data-icon="plus" data-size="16"></span> Add another download link</button>
+                  <p class="field-hint">Use full <code>https://</code> links for files hosted elsewhere, or a root-relative path such as <code>/static/demo-files/neon-drift-pc.zip</code>.</p>
+                </section>
+
+                <section class="panel" aria-labelledby="publishing-title">
+                  <div class="panel-head"><h2 id="publishing-title">Publishing</h2><p>Drafts stay hidden from visitors, search engines, the sitemap and the public JSON.</p></div>
+                  <div class="field-grid field-grid-2">
+                    <div class="field"><label for="status">Status</label><select id="status"><option value="published">Published — visible to everyone</option><option value="draft">Draft — admin only</option></select></div>
+                    <div class="field"><span class="field-label">Homepage</span><label class="switch"><input type="checkbox" id="featured"><span class="switch-track" aria-hidden="true"></span><span class="switch-text"><strong>Featured game</strong><small>Eligible for the homepage hero rotation</small></span></label></div>
+                    <div class="field"><label for="downloads">Downloads <span class="hint">displayed number</span></label><input id="downloads" type="number" min="0" step="1" value="0"></div>
+                    <div class="field"><label for="views">Page views <span class="hint">displayed number</span></label><input id="views" type="number" min="0" step="1" value="0"></div>
+                    <div class="field field-span-2"><label for="changelog">Changelog <span class="hint">optional, plain text</span></label><textarea id="changelog" rows="5" maxlength="12000" placeholder="Version 2.4.1 — 22 Dec 2026&#10;• Added a new track.&#10;• Fixed frame pacing on 120 Hz displays."></textarea><p class="field-hint">Shown in the “What’s new” section on the game page. Leave a blank line between paragraphs.</p></div>
+                  </div>
+                </section>
+              </div>
+
+              <aside class="form-aside" aria-label="Save game">
+                <div class="panel sticky-panel">
+                  <span class="sticky-panel-icon"><span data-icon="upload" data-size="22"></span></span>
+                  <h2 id="editor-side-title">Ready to go live?</h2>
+                  <p id="editor-side-copy">Fill in the basics and at least one download link. Saving commits to GitHub; Pages redeploys in a minute or two.</p>
+                  <button class="btn btn-primary btn-lg btn-block" type="submit" id="save-game-btn"><span data-icon="save" data-size="18"></span> Save game</button>
+                  <a class="btn btn-ghost btn-block" href="#/games" data-view="games">Cancel</a>
+                  <a class="btn btn-ghost btn-block" id="view-game-link" href="/games/" target="_blank" rel="noopener" hidden><span data-icon="external" data-size="16"></span> View on storefront</a>
+                  <p class="sticky-note"><span data-icon="info" data-size="15"></span> <span>Changes are committed to <code>data/games.json</code> in your GitHub repository.</span></p>
+                </div>
+              </aside>
+            </div>
+          </form>
+
+          <form class="danger-zone" id="delete-game-form" hidden>
+            <div><h2>Delete this game</h2><p>This removes the game page, its screenshots and every download link. It cannot be undone.</p></div>
+            <button class="btn btn-danger-ghost" type="submit" id="delete-game-btn"><span data-icon="trash" data-size="17"></span> Delete game</button>
+          </form>
+        </section>
+
+        <!-- Settings -->
+        <section class="admin-view" id="view-settings" aria-labelledby="settings-title" hidden>
+          <div class="alert alert-error alert-top" id="settings-errors" role="alert" hidden>
+            <span data-icon="alert" data-size="19"></span>
+            <div><strong>Fix these before saving:</strong><ul class="error-list" id="settings-errors-list"></ul></div>
+          </div>
+          <form class="settings-form" id="settings-form" novalidate>
+            <div class="form-layout">
+              <div class="form-main">
+                <section class="panel" aria-labelledby="brand-settings-title">
+                  <div class="panel-head"><h2 id="brand-settings-title">Brand and SEO</h2><p>The name, tagline and search description used across the storefront and its meta tags.</p></div>
+                  <div class="field-grid field-grid-2">
+                    <div class="field"><label for="site_name">Site name <span class="req">*</span></label><input id="site_name" type="text" maxlength="40" autocomplete="off"><p class="field-hint">Shown in the header, footer, page titles and social cards.</p></div>
+                    <div class="field"><label for="twitter_handle">X / Twitter handle <span class="hint">optional</span></label><input id="twitter_handle" type="text" maxlength="16" placeholder="@yourhandle" autocomplete="off"></div>
+                    <div class="field field-span-2"><label for="site_tagline">Tagline <span class="req">*</span></label><input id="site_tagline" type="text" maxlength="140" autocomplete="off"></div>
+                    <div class="field field-span-2"><label for="site_description">Meta description <span class="req">*</span> <span class="hint">30–320 characters</span></label><textarea id="site_description" rows="3" maxlength="320"></textarea><p class="field-hint field-hint-row"><span>Used on the homepage, in search results and social previews.</span><span><span id="site-description-count">0</span>/320</span></p></div>
+                    <div class="field field-span-2"><label for="footer_note">Footer note <span class="hint">optional</span></label><input id="footer_note" type="text" maxlength="180" autocomplete="off"></div>
+                  </div>
+                </section>
+                <section class="panel" aria-labelledby="hero-settings-title">
+                  <div class="panel-head"><h2 id="hero-settings-title">Homepage hero</h2><p>The first thing visitors read. Keep it short and specific.</p></div>
+                  <div class="field-grid">
+                    <div class="field"><label for="hero_title">Hero headline <span class="req">*</span></label><input id="hero_title" type="text" maxlength="90" autocomplete="off"></div>
+                    <div class="field"><label for="hero_subtitle">Hero subtitle <span class="req">*</span></label><textarea id="hero_subtitle" rows="3" maxlength="300"></textarea></div>
+                  </div>
+                </section>
+                <section class="panel" aria-labelledby="theme-settings-title">
+                  <div class="panel-head"><h2 id="theme-settings-title">Accent colour</h2><p>Used for primary buttons, highlights and links across the storefront and this dashboard after the next deploy.</p></div>
+                  <div class="theme-setting">
+                    <div class="field theme-color-field"><label for="accent_color">Accent colour <span class="req">*</span></label><div class="color-input-wrap"><input id="accent_color" type="color"><span class="color-input-note">Pick a bright colour for good contrast on the dark background. Default: <code>#c8ff3d</code>.</span></div></div>
+                    <div class="theme-preview" aria-hidden="true"><span class="theme-preview-dot"></span><span class="theme-preview-bar"></span><span class="theme-preview-bar theme-preview-bar-short"></span><span class="theme-preview-button">Download</span></div>
+                  </div>
+                </section>
+              </div>
+              <aside class="form-aside" aria-label="Save settings">
+                <div class="panel sticky-panel">
+                  <span class="sticky-panel-icon"><span data-icon="settings" data-size="22"></span></span>
+                  <h2>Save settings</h2>
+                  <p>These settings apply across the whole site after GitHub Pages rebuilds. No code changes needed.</p>
+                  <button class="btn btn-primary btn-lg btn-block" type="submit" id="save-settings-btn"><span data-icon="save" data-size="18"></span> Save settings</button>
+                  <a class="btn btn-ghost btn-block" href="/" target="_blank" rel="noopener"><span data-icon="external" data-size="16"></span> Open storefront</a>
+                  <p class="sticky-note"><span data-icon="info" data-size="15"></span> <span>Saved to <code>data/settings.json</code> in your GitHub repository.</span></p>
+                </div>
+              </aside>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <footer class="admin-footer"><span>GameRift admin · GitHub Pages edition</span><span class="build-stamp" id="admin-build">Static site</span></footer>
+    </div>
+  </div>
+
+  <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="confirm-card">
+      <span class="confirm-icon"><span data-icon="alert" data-size="24"></span></span>
+      <h2 id="confirm-title">Are you sure?</h2>
+      <p id="confirm-message"></p>
+      <div class="confirm-actions"><button type="button" class="btn btn-ghost" data-confirm-cancel>Cancel</button><button type="button" class="btn btn-danger" data-confirm-ok>Delete</button></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/admin/admin.js" defer></script>
+</body>
+</html>

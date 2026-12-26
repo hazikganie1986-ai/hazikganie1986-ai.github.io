@@ -1,0 +1,54 @@
+<%
+  const footerPath = currentPath || '/';
+%>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="<%= site.site_name %> home">
+        <span class="brand-mark"><%- icon('zap', 20) %></span>
+        <span class="brand-name"><%= site.site_name %></span>
+      </a>
+      <p><%= site.site_tagline %>. <%= site.footer_note %></p>
+      <p class="footer-note"><%- icon('shield-check', 15) %> Version, size and platform are shown before every download.</p>
+    </div>
+    <div class="footer-col">
+      <h2>Explore</h2>
+      <a href="/">Home</a>
+      <a href="/games/">All games</a>
+      <a href="/games/?sort=latest">New releases</a>
+      <a href="/games/?sort=popular">Most downloaded</a>
+      <a href="/categories">Genres &amp; platforms</a>
+    </div>
+    <div class="footer-col">
+      <h2>Platforms</h2>
+      <a href="/games/?platform=pc">PC games</a>
+      <a href="/games/?platform=android">Android games</a>
+      <a href="/games/?platform=apk">APK downloads</a>
+      <a href="/games/?platform=zip">ZIP archives</a>
+      <a href="/games/?platform=ios">iOS games</a>
+    </div>
+    <div class="footer-col">
+      <h2>Site</h2>
+      <a href="/sitemap.xml">Sitemap</a>
+      <a href="/robots.txt">Robots.txt</a>
+      <a href="/api/games">Public API</a>
+      <a href="/admin">Admin login</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <%= new Date().getFullYear() %> <%= site.site_name %>. All game names and artwork belong to their respective owners.</p>
+    <p class="build-stamp" title="Running build">v<%= build.version %> · build <%= formatDateTime(build.time) %></p>
+  </div>
+</footer>
+
+<nav class="mobile-tabbar" aria-label="Quick navigation">
+  <a href="/" class="<%= footerPath === '/' ? 'is-active' : '' %>"><%- icon('home', 20) %><span>Home</span></a>
+  <a href="/games/" class="<%= footerPath === '/games' || footerPath.indexOf('/games/') === 0 ? 'is-active' : '' %>"><%- icon('gamepad', 20) %><span>Games</span></a>
+  <a href="/games/" data-search-toggle aria-controls="mobile-search-panel" aria-expanded="false"><%- icon('search', 20) %><span>Search</span></a>
+  <a href="/categories" class="<%= footerPath === '/categories' ? 'is-active' : '' %>"><%- icon('grid', 20) %><span>Genres</span></a>
+</nav>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+<script src="/static/js/app.js?v=<%= build.version %>" defer></script>
+</body>
+</html>

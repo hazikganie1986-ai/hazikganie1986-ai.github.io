@@ -1,0 +1,107 @@
+<%- include('../partials/head', { bodyClass: 'page-browse' }) %>
+<%- include('../partials/header') %>
+<%
+  const categoryOptions = categories.map(function (category) { return category.name; });
+%>
+<main id="main">
+  <section class="page-hero page-hero-compact">
+    <div class="page-hero-glow" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Games</span>
+      </nav>
+      <p class="eyebrow" id="browse-eyebrow">The full catalogue</p>
+      <h1 id="browse-heading">Browse all games</h1>
+      <p class="page-hero-lead" id="browse-lead"><%= formatNumber(games.length) %> <%= games.length === 1 ? 'game' : 'games' %> ready to download across PC, Android, APK and ZIP.</p>
+    </div>
+  </section>
+
+  <section class="section section-browse" aria-label="Game catalogue" data-browse>
+    <div class="container browse-layout">
+      <aside class="browse-sidebar" id="browse-filters" aria-label="Filter games">
+        <form class="filter-card" action="/games/" method="get" data-filter-form>
+          <input type="hidden" name="tag" id="filter-tag" value="">
+          <div class="filter-card-head">
+            <h2><%- icon('sliders', 18) %> Filters</h2>
+            <a href="/games/" id="filter-reset">Reset</a>
+          </div>
+
+          <div class="field">
+            <label for="filter-q">Search</label>
+            <div class="input-with-icon">
+              <%- icon('search', 16) %>
+              <input id="filter-q" name="q" type="search" placeholder="Title, tag, developer" maxlength="100" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="filter-category">Genre</label>
+            <select id="filter-category" name="category">
+              <option value="">All genres</option>
+              <% for (const name of categoryOptions) { %>
+                <option value="<%= name %>"><%= name %></option>
+              <% } %>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter-platform">Platform</label>
+            <select id="filter-platform" name="platform">
+              <option value="">All platforms</option>
+              <% for (const platform of PLATFORMS) { %>
+                <option value="<%= platform.value %>"><%= platform.label %></option>
+              <% } %>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter-sort">Sort by</label>
+            <select id="filter-sort" name="sort">
+              <option value="popular">Most downloaded</option>
+              <option value="latest">Newest first</option>
+              <option value="updated">Recently updated</option>
+              <option value="title">A to Z</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit"><%- icon('filter', 16) %> Apply filters</button>
+        </form>
+
+        <% if (tags.length) { %>
+        <div class="filter-card filter-tags">
+          <h2><%- icon('tag', 17) %> Popular tags</h2>
+          <div class="chip-cloud" id="tag-cloud">
+            <% for (const tag of tags) { %>
+              <button type="button" class="chip" data-tag-chip="<%= tag.name %>">#<%= tag.name %> <span><%= tag.count %></span></button>
+            <% } %>
+          </div>
+        </div>
+        <% } %>
+      </aside>
+
+      <div class="browse-main">
+        <div class="browse-toolbar">
+          <p><strong id="browse-count"><%= formatNumber(games.length) %></strong> <span id="browse-count-label"><%= games.length === 1 ? 'game' : 'games' %></span></p>
+          <span class="browse-sort-label"><%- icon('sort', 15) %> <span id="browse-sort-label">Most downloaded</span></span>
+        </div>
+
+        <div class="active-filters" id="active-filters" aria-label="Active filters" hidden></div>
+
+        <div class="game-grid game-grid-3 browse-grid" id="browse-grid">
+          <% for (const game of games) { %>
+            <%- include('../partials/game-card', { game: game }) %>
+          <% } %>
+        </div>
+
+        <div class="empty-state" id="browse-empty" hidden>
+          <span class="empty-icon"><%- icon('search', 32) %></span>
+          <h2>No games match those filters</h2>
+          <p>Try a shorter search, a different genre or clear the filters to see the full catalogue.</p>
+          <button class="btn btn-primary" type="button" data-clear-filters>Clear all filters</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

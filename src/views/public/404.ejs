@@ -1,0 +1,25 @@
+<%- include('../partials/head', { bodyClass: 'page-error' }) %>
+<%- include('../partials/header') %>
+<main id="main" class="error-page">
+  <div class="container">
+    <div class="error-card">
+      <p class="error-code">404</p>
+      <p class="eyebrow">Wrong turn</p>
+      <h1>This page has left the lobby.</h1>
+      <p>The link may be old, or the game may have moved. Search the catalogue or head back to the homepage.</p>
+      <form class="error-search" action="/games/" method="get" role="search">
+        <label class="sr-only" for="error-q">Search games</label>
+        <div class="input-with-icon">
+          <%- icon('search', 17) %>
+          <input id="error-q" name="q" type="search" placeholder="Search for a game" maxlength="100">
+        </div>
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <div class="error-actions">
+        <a class="btn btn-ghost" href="/"><%- icon('home', 17) %> Homepage</a>
+        <a class="btn btn-ghost" href="/games/"><%- icon('gamepad', 17) %> Browse all games</a>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,60 @@
+<%
+  const path = currentPath || '/';
+  const headerQuery = typeof query !== 'undefined' && query && query.q ? query.q : '';
+  const isHome = path === '/';
+  const isGames = path === '/games' || path.indexOf('/games/') === 0;
+  const isGenres = path === '/categories';
+  const isApk = path === '/games' && headerQuery === '' && typeof query !== 'undefined' && query && query.platform === 'apk';
+%>
+<header class="site-header" data-site-header>
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="<%= site.site_name %> home">
+      <span class="brand-mark"><%- icon('zap', 20) %></span>
+      <span class="brand-name"><%= site.site_name %></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="/" class="<%= isHome ? 'is-active' : '' %>"<%= isHome ? ' aria-current="page"' : '' %>>Home</a>
+      <a href="/games/" class="<%= isGames && !isApk ? 'is-active' : '' %>"<%= isGames && !isApk ? ' aria-current="page"' : '' %>>Games</a>
+      <a href="/categories" class="<%= isGenres ? 'is-active' : '' %>"<%= isGenres ? ' aria-current="page"' : '' %>>Genres</a>
+      <a href="/games/?platform=apk" class="<%= isApk ? 'is-active' : '' %>">APK</a>
+    </nav>
+
+    <form class="header-search" action="/games/" method="get" role="search">
+      <label class="sr-only" for="header-q">Search games</label>
+      <span class="header-search-icon"><%- icon('search', 17) %></span>
+      <input id="header-q" name="q" type="search" placeholder="Search games, tags, developers" value="<%= headerQuery %>" maxlength="100" autocomplete="off">
+      <button type="submit" class="header-search-btn">Search</button>
+    </form>
+
+    <div class="header-actions">
+      <button class="icon-btn header-search-toggle" type="button" data-search-toggle aria-expanded="false" aria-controls="mobile-search-panel" aria-label="Open search">
+        <%- icon('search', 20) %>
+      </button>
+      <button class="icon-btn header-menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <%- icon('menu', 22) %>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-search-panel" id="mobile-search-panel" data-search-panel hidden>
+    <div class="container">
+      <form action="/games/" method="get" role="search">
+        <label class="sr-only" for="mobile-q">Search games</label>
+        <span class="header-search-icon"><%- icon('search', 17) %></span>
+        <input id="mobile-q" name="q" type="search" placeholder="Search games, tags, developers" value="<%= headerQuery %>" maxlength="100" autocomplete="off">
+        <button type="submit" class="btn btn-primary btn-sm">Search</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <nav class="container mobile-menu-nav" aria-label="Mobile navigation">
+      <a href="/" class="<%= isHome ? 'is-active' : '' %>"><%- icon('home', 18) %> Home</a>
+      <a href="/games/" class="<%= isGames ? 'is-active' : '' %>"><%- icon('gamepad', 18) %> All games</a>
+      <a href="/categories" class="<%= isGenres ? 'is-active' : '' %>"><%- icon('grid', 18) %> Genres &amp; platforms</a>
+      <a href="/games/?platform=apk"><%- icon('package', 18) %> Android APK games</a>
+      <a href="/games/?platform=pc"><%- icon('monitor', 18) %> PC games</a>
+    </nav>
+  </div>
+</header>

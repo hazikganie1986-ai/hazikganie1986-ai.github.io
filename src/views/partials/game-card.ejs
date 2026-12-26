@@ -1,0 +1,26 @@
+<article class="game-card" data-game-card data-title="<%= game.title.toLowerCase() %>" data-category="<%= game.category %>" data-platforms="<%= game.platforms.join(' ') %>" data-tags="<%= game.tags.join('|') %>" data-search="<%= (game.title + ' ' + game.summary + ' ' + game.tags.join(' ') + ' ' + game.category + ' ' + game.developer).toLowerCase() %>" data-downloads="<%= game.downloads %>" data-created="<%= game.created_at %>" data-updated="<%= game.updated_at %>">
+  <a class="game-card-media" href="/games/<%= game.slug %>" aria-label="View <%= game.title %>">
+    <% if (game.cover_image) { %>
+      <img src="<%= game.cover_image %>" alt="<%= game.title %> cover art" loading="lazy" width="640" height="360" referrerpolicy="no-referrer">
+    <% } else { %>
+      <span class="cover-fallback"><%- icon('gamepad', 40) %></span>
+    <% } %>
+    <span class="game-card-shade" aria-hidden="true"></span>
+    <span class="game-card-platforms">
+      <% for (const platform of game.platforms.slice(0, 3)) { const pm = platformMeta(platform); %>
+        <span class="platform-badge platform-<%= platform %>"><%- icon(pm.icon, 12) %> <%= pm.label %></span>
+      <% } %>
+    </span>
+    <% if (game.featured) { %><span class="game-card-featured">Featured</span><% } %>
+  </a>
+  <div class="game-card-body">
+    <p class="game-card-kicker"><span><%= game.category %></span><span class="dot" aria-hidden="true"></span><span>v<%= game.version %></span></p>
+    <h3 class="game-card-title"><a href="/games/<%= game.slug %>"><%= game.title %></a></h3>
+    <p class="game-card-summary"><%= truncate(game.summary, 96) %></p>
+    <div class="game-card-foot">
+      <span class="game-card-meta"><%- icon('download', 14) %> <%= compactNumber(game.downloads) %></span>
+      <% if (game.size) { %><span class="game-card-meta"><%- icon('database', 14) %> <%= game.size %></span><% } %>
+      <a class="game-card-arrow" href="/games/<%= game.slug %>" aria-label="Open <%= game.title %>"><%- icon('arrow-up-right', 18) %></a>
+    </div>
+  </div>
+</article>

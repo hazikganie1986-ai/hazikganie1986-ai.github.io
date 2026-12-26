@@ -1,0 +1,17 @@
+{
+  "name": "gamerift-github-pages",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GameRift — static game download portal for GitHub Pages with a GitHub-backed admin.",
+  "scripts": {
+    "build": "node build/build-site.js",
+    "serve": "node build/serve.js",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2"
+  }
+}

@@ -1,0 +1,41 @@
+<%
+  const pageMeta = typeof meta !== 'undefined' && meta ? meta : { title: site.site_name, description: site.site_description, canonical: '' };
+  const extraBodyClass = typeof bodyClass !== 'undefined' && bodyClass ? ' ' + bodyClass : '';
+  const pageImage = pageMeta.image || '';
+  const twitterHandle = site.twitter_handle || '';
+%><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= pageMeta.title %></title>
+  <meta name="description" content="<%= pageMeta.description %>">
+  <% if (pageMeta.canonical) { %><link rel="canonical" href="<%= pageMeta.canonical %>"><% } %>
+  <meta name="robots" content="<%= pageMeta.robots || 'index,follow' %>">
+  <meta name="theme-color" content="#070a10">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:site_name" content="<%= site.site_name %>">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="<%= pageMeta.type || 'website' %>">
+  <meta property="og:title" content="<%= pageMeta.title %>">
+  <meta property="og:description" content="<%= pageMeta.description %>">
+  <% if (pageMeta.canonical) { %><meta property="og:url" content="<%= pageMeta.canonical %>"><% } %>
+  <% if (pageImage) { %>
+  <meta property="og:image" content="<%= pageImage %>">
+  <meta property="og:image:alt" content="<%= pageMeta.imageAlt || pageMeta.title %>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="<%= pageImage %>">
+  <% } else { %>
+  <meta name="twitter:card" content="summary">
+  <% } %>
+  <meta name="twitter:title" content="<%= pageMeta.title %>">
+  <meta name="twitter:description" content="<%= pageMeta.description %>">
+  <% if (twitterHandle) { %><meta name="twitter:site" content="<%= twitterHandle %>"><% } %>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/theme.css?v=<%= build.version %>">
+  <link rel="stylesheet" href="/static/css/styles.css?v=<%= build.version %>">
+  <% if (pageMeta.jsonLd) { %><script type="application/ld+json"><%- pageMeta.jsonLd %></script><% } %>
+</head>
+<body class="site-body<%= extraBodyClass %>">
+  <a class="skip-link" href="#main">Skip to content</a>
