@@ -89,7 +89,7 @@
         <p class="admin-nav-label">Site</p>
         <a href="#/settings" data-view="settings"><span data-icon="settings" data-size="19"></span><span>Site settings</span></a>
         <a href="/" target="_blank" rel="noopener"><span data-icon="external" data-size="19"></span><span>View storefront</span></a>
-        <a href="https://github.com/hazikganie1986-ai/hazikganie1986-ai.github.io/actions" target="_blank" rel="noopener"><span data-icon="clock" data-size="19"></span><span>Deploy history</span></a>
+        <a href="https://github.com/hazikganie1986-ai/hazikganie1986-ai.github.io/actions" target="_blank" rel="noopener"><span data-icon="clock" data-size="19"></span><span>Build history</span></a>
       </nav>
 
       <div class="admin-sidebar-foot">
@@ -127,13 +127,13 @@
             <div>
               <p class="eyebrow">Overview</p>
               <h2 id="dashboard-title">Your storefront, stored in GitHub.</h2>
-              <p>Every game, link and setting below lives in <code>data/*.json</code> in your repository. Saving commits to <code>main</code>; the Deploy workflow rebuilds the static site and GitHub Pages publishes it, usually in one to two minutes.</p>
+              <p>Every game, link and setting below lives in <code>data/*.json</code> in your repository. Saving commits to <code>main</code>; the Build workflow rebuilds the static site and GitHub Pages publishes it, usually in one to two minutes.</p>
             </div>
             <a class="btn btn-primary" href="#/new" data-view="new"><span data-icon="plus" data-size="17"></span> Add a game</a>
           </div>
           <div class="live-banner">
             <span class="live-banner-icon"><span data-icon="clock" data-size="20"></span></span>
-            <div><strong>After you save</strong><span>Watch the <a href="https://github.com/hazikganie1986-ai/hazikganie1986-ai.github.io/actions" target="_blank" rel="noopener noreferrer">Actions tab</a>. When “Deploy to GitHub Pages” turns green, refresh the public site to see the change.</span></div>
+            <div><strong>After you save</strong><span>Watch the <a href="https://github.com/hazikganie1986-ai/hazikganie1986-ai.github.io/actions" target="_blank" rel="noopener noreferrer">Actions tab</a>. When “Build static site for GitHub Pages” turns green, refresh the public site to see the change.</span></div>
           </div>
           <div class="admin-stat-grid" id="dashboard-stats"></div>
           <div class="admin-dashboard-grid">
@@ -158,7 +158,7 @@
         <!-- Games list -->
         <section class="admin-view" id="view-games" aria-labelledby="games-title" hidden>
           <div class="admin-page-intro">
-            <div><p class="eyebrow">Catalogue</p><h2 id="games-title">Every game in one place.</h2><p>Search, edit, publish or remove games. Published changes are visible after the next GitHub Pages deploy.</p></div>
+            <div><p class="eyebrow">Catalogue</p><h2 id="games-title">Every game in one place.</h2><p>Search, edit, publish or remove games. Published changes are visible after the next GitHub Pages rebuild.</p></div>
             <a class="btn btn-primary" href="#/new" data-view="new"><span data-icon="plus" data-size="17"></span> Add a game</a>
           </div>
           <div class="admin-tabs" id="game-tabs" role="navigation" aria-label="Filter games by status"></div>
