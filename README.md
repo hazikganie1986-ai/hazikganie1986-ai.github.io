@@ -13,9 +13,9 @@ A responsive game download portal for PC, Android, iOS, APK and ZIP releases, bu
 | Static site generator | `build/build-site.js` (EJS templates in `src/views`) |
 | Public CSS / JS / images / demo files | `src/public/` |
 | Admin single-page app | `admin/index.html` + `admin/admin.js` |
-| Auto-deploy workflow | `.github/workflows/deploy.yml` |
+| Build workflow | `.github/workflows/build.yml` |
 
-Every push to `main` that changes `data/`, `src/`, `admin/` or `build/` runs `npm run build` and deploys `dist/` to GitHub Pages. The generated site includes:
+Every push to `main` that changes `data/`, `src/`, `admin/` or `build/` runs `npm run build`, copies the generated site into the repository root and commits it. GitHub Pages is set to **main / (root)** and publishes those files. The generated site includes:
 
 - Home page with featured hero, editors' picks, trending, latest releases, genres, platforms and tags.
 - Catalogue at `/games/` with client-side search, genre, platform, tag, sort and active-filter pills.
@@ -51,7 +51,7 @@ Each save is a commit to `main` in `hazikganie1986-ai.github.io`:
 - `data/games.json` — catalogue changes
 - `data/settings.json` — site settings
 
-The commit triggers the **Deploy GameRift to GitHub Pages** workflow. When it finishes (usually 1–2 minutes), the change is live. Check the **Actions** tab if a change does not appear immediately.
+The commit triggers the **Build static site for GitHub Pages** workflow. It rebuilds the pages and commits them; GitHub Pages then republishes the site (usually 1–2 minutes in total). Check the **Actions** tab if a change does not appear immediately.
 
 ### Demo content
 
@@ -70,6 +70,7 @@ npm run serve
 
 ```bash
 SITE_URL=https://games.example.com npm run build
+npm run publish:root   # optional: copy generated files to repo root
 ```
 
 ## Differences from the Node edition
@@ -92,11 +93,12 @@ Edit `data/games.json` or `data/settings.json` and push to `main`; the workflow 
 
 ```text
 .
-├── .github/workflows/deploy.yml   # build + deploy to GitHub Pages
+├── .github/workflows/build.yml    # rebuild + commit generated site
 ├── admin/                         # admin SPA (index.html + admin.js)
 ├── build/
 │   ├── build-site.js              # static generator -> dist/
 │   └── serve.js                   # local preview server
+├── scripts/publish-root.js        # copies dist/ into repo root for Pages
 ├── data/
 │   ├── games.json                 # catalogue source of truth
 │   └── settings.json              # site settings source of truth

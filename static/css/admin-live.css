@@ -1,0 +1,83 @@
+/* Additions for the static GitHub Pages admin */
+.login-card .field-hint a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.login-card .field-hint code {
+  white-space: nowrap;
+}
+
+.admin-view[hidden] {
+  display: none !important;
+}
+
+.live-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  border-radius: 14px;
+  background: linear-gradient(120deg, rgba(var(--accent-rgb), 0.08), rgba(124, 92, 255, 0.06));
+}
+
+.live-banner-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 11px;
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+}
+
+.live-banner strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.84rem;
+}
+
+.live-banner span:not(.live-banner-icon) {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.live-banner a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.admin-tab {
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.quick-actions a > span:first-child > span {
+  display: grid;
+  place-items: center;
+}
+
+.quick-actions a > span:last-child {
+  display: grid;
+  place-items: center;
+  color: var(--muted-2);
+}
+
+.admin-nav a[data-view].is-active {
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent);
+}
+
+.admin-search-form input {
+  min-width: 240px;
+}
+
+@media (max-width: 640px) {
+  .admin-search-form input {
+    min-width: 0;
+  }
+}

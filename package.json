@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node build/build-site.js",
     "serve": "node build/serve.js",
-    "test": "node --check build/build-site.js && node --check admin/admin.js && node --check src/public/js/app.js && node --check build/serve.js"
+    "test": "node --check build/build-site.js && node --check admin/admin.js && node --check src/public/js/app.js && node --check build/serve.js",
+    "publish:root": "node scripts/publish-root.js"
   },
   "engines": {
     "node": ">=20"
